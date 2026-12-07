@@ -66,7 +66,11 @@ jobs:
                `gh issue comment ${{ github.event.issue.number }} --edit-last --create-if-none --body-file triage-diagnostico.md`
                (así, al editar el issue, se actualiza el mismo comentario en vez de crear otro).
 
-            Formato del comentario (markdown):
+            Formato del comentario: todo lo que publiques debe ser Markdown válido que GitHub
+            renderice correctamente (GitHub Flavored Markdown): encabezados `##`/`###`, listas,
+            **negritas**, `código en línea` y bloques de código con triple backtick y lenguaje
+            (p. ej. ```js). Deja una línea en blanco entre bloques; no uses HTML innecesario ni
+            envuelvas el comentario entero en un bloque de código.
             ## 🤖 Diagnóstico automático
             **Tipo:** … · **Labels:** … · **Complejidad estimada:** baja/media/alta
             ### Resumen
