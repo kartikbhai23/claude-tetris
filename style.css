@@ -16,7 +16,29 @@ body {
 }
 
 .wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.game-area {
   position: relative;
+}
+
+/* ---- Título ---- */
+.title {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 10px;
+  margin-right: -10px; /* compensa el espaciado final para centrar */
+  display: flex;
+}
+
+.title span {
+  color: var(--c);
+  text-shadow: 0 0 8px var(--c), 0 0 22px var(--c);
 }
 
 .game-container {
