@@ -56,6 +56,7 @@ const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
 
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId, rewardPending;
+let combo = 0, maxCombo = 0; // combo = piezas seguidas que limpian línea (records.js)
 
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
@@ -134,6 +135,7 @@ function clearLines() {
     dropInterval = Math.max(100, 1000 - (level - 1) * 90);
     updateHUD();
   }
+  return cleared;
 }
 
 function ghostY() {
@@ -161,7 +163,8 @@ function softDrop() {
 
 function lockPiece() {
   merge();
-  clearLines();
+  combo = clearLines() ? combo + 1 : 0;
+  if (combo > maxCombo) maxCombo = combo;
   spawn();
 }
 
@@ -249,6 +252,7 @@ function endGame() {
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  Records.onGameOver({ score, lines, level, maxCombo });
 }
 
 function togglePause() {
@@ -293,6 +297,9 @@ function init() {
   dropAccum = 0;
   lastTime = performance.now();
   rewardPending = false;
+  combo = 0;
+  maxCombo = 0;
+  Records.hideGameOver();
   next = randomPiece();
   spawn();
   updateHUD();
@@ -302,6 +309,7 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
+  if (e.target.matches?.('input, textarea, select')) return; // p.ej. nombre del record
   if (e.code === 'KeyP') { togglePause(); return; }
   if (paused || gameOver) return;
   switch (e.code) {
@@ -355,4 +363,4 @@ themeToggle.addEventListener('click', () => {
 });
 
 applyTheme(loadTheme());
-init();
+gameOver = true; // sin partida hasta pulsar Jugar en la pantalla de inicio (records.js)

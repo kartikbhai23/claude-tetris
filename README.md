@@ -44,6 +44,7 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Sistema de puntuación** clásico de Tetris (100 / 300 / 500 / 800 multiplicado por nivel).
 - **Niveles** que aumentan cada 10 líneas y aceleran la caída.
 - **Pausa** y **Game Over** con opción de reinicio.
+- **Tabla de records local** (`localStorage`): top 5 con nombre, mejor combo y líneas máximas, visible en la pantalla de inicio y al terminar la partida.
 
 ---
 
@@ -141,6 +142,10 @@ init()
 
 Cuando una pieza recién generada ya colisiona al aparecer (`spawn`), se dispara `endGame()` y se muestra el overlay de **Game Over**.
 
+### 4. `records.js`
+
+Tabla de records guardada en `localStorage`: top 5 puntuaciones (`{name, score, lines, level, date}`), **mejor combo** (piezas seguidas que limpian al menos una línea) y **líneas máximas** en una partida. La partida empieza desde la **pantalla de inicio** (botón _Jugar_ o `Enter`), que muestra la tabla y permite resetearla. En el Game Over, si la puntuación entra en el top se pide el nombre y la fila nueva aparece resaltada.
+
 ---
 
 ## Tecnologías
@@ -161,7 +166,8 @@ Cuando una pieza recién generada ya colisiona al aparecer (`spawn`), se dispara
 03-tetris/
 ├── index.html      # Estructura del DOM y canvas
 ├── style.css       # Estilos del juego (dark theme)
-├── game.js         # Toda la lógica del Tetris (~300 líneas)
+├── game.js         # Lógica del Tetris
+├── records.js      # Tabla de records (localStorage) y pantalla de inicio
 └── README.md
 ```
 

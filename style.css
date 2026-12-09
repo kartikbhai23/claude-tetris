@@ -259,3 +259,146 @@ kbd {
 #theme-toggle[aria-pressed="true"] .toggle-thumb {
   transform: translateX(14px);
 }
+
+/* ---- Records ---- */
+[hidden] {
+  display: none !important;
+}
+
+.records-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.start-title {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: var(--accent);
+}
+
+.records-heading {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: var(--label);
+}
+
+.records-msg {
+  max-width: 260px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.records-list {
+  list-style: none;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+}
+
+.records-list li {
+  display: flex;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.records-list li.highlight {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.records-list .records-empty {
+  justify-content: center;
+  color: var(--muted);
+}
+
+.rec-rank {
+  width: 2ch;
+  color: var(--label);
+}
+
+.rec-name {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.records-stats,
+.records-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.name-form {
+  display: flex;
+  gap: 6px;
+}
+
+.name-form input {
+  width: 150px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  user-select: text;
+}
+
+.name-form input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.name-form button,
+#play-btn,
+#reset-records-btn {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#play-btn {
+  margin-top: 8px;
+  padding: 10px 36px;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.name-form button:hover,
+#play-btn:hover {
+  background: var(--accent-hover);
+}
+
+#reset-records-btn {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  font-size: 12px;
+}
+
+#reset-records-btn:hover {
+  background: var(--danger);
+  color: var(--accent-text);
+}
