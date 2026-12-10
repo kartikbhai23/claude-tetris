@@ -73,6 +73,7 @@ body {
   letter-spacing: 10px;
   margin-right: -10px; /* compensa el espaciado final para centrar */
   display: flex;
+  --c: #F54927;
 }
 
 .title span {
