@@ -76,7 +76,7 @@ body {
 }
 
 .title span {
-  color: var(--c);
+  color: #F54927;
   text-shadow: 0 0 8px var(--c), 0 0 22px var(--c);
 }
 
